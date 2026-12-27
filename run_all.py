@@ -51,3 +51,4 @@ for nb in NOTEBOOKS:
     print(f"  done in {time.time() - start:.0f} seconds")
 
 print("\nAll notebooks ran. Results are saved in data/.")
+subprocess.run([sys.executable, str(here / "grade.py")], cwd=here, check=True)

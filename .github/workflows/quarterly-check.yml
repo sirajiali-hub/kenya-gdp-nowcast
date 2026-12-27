@@ -1,0 +1,48 @@
+name: Quarterly shock check
+
+on:
+  schedule:
+    - cron: "17 6 1 1,4,7,10 *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  checklist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Write the checklist
+        run: |
+          python3 - << 'PY'
+          import csv
+          rows = list(csv.DictReader(open("data/rainfall_quarterly.csv")))[-2:]
+          rain = "\n".join(
+              f"- {r['q']}: all Kenya {float(r['rain_all']):.1f}%, farming regions {float(r['rain_farm']):.1f}%"
+              for r in rows
+          )
+          body = f"""Quarterly check of the shock columns.
+
+          **Latest rainfall against normal (from data/rainfall_quarterly.csv):**
+          {rain}
+
+          If a main rainy season (long rains Mar to May, short rains Oct to Dec) looks well below normal, check NDMA and FEWS NET before marking a drought.
+
+          **Checklist:**
+          - [ ] Download the new CBK GDP and CBK data files and push them
+          - [ ] Drought: did NDMA or FEWS NET report a failed season? If yes, add the quarter to drought_q in notebook 06
+          - [ ] Tax: did a new Finance Act change fuel VAT or other big taxes? If yes, add it to fuel_vat_rise in notebook 06
+          - [ ] Fertiliser subsidy: any change to the price or the programme?
+          - [ ] Anything COVID sized? (rare)
+          - [ ] Add this quarter's nowcast as a new row in data/forecast_tracker.csv
+          """
+          open("body.md", "w").write("\n".join(line.strip() for line in body.splitlines()))
+          PY
+
+      - name: Open the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "Quarterly check $(date +%Y-%m)" --body-file body.md
