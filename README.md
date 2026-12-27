@@ -19,7 +19,7 @@ All public:
 * **KNBS Leading Economic Indicators** for monthly cement (some tables were images, so I typed those by hand and checked them against the printed totals)
 * **FRED** Brent oil price
 * **WFP** rainfall for Kenya, from the Humanitarian Data Exchange
-* Kenyan diesel pump prices
+* CPI from KNBS (I joined the old and new bases into one series myself) and Kenyan diesel pump prices, saved in `data/cpi_diesel_monthly.csv`
 * Policy and shock dates checked against official and humanitarian reports (Finance Acts, KMD, NDMA, FEWS NET, ACAPS)
 
 ## Notebooks
