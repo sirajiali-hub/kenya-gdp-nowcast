@@ -19,7 +19,7 @@ jobs:
         run: |
           python3 - << 'PY'
           import csv
-          rows = list(csv.DictReader(open("data/rainfall_quarterly.csv")))[-2:]
+          rows = list(csv.DictReader(open("data/rainfall_quarterly.csv")))[-4:]
           rain = "\n".join(
               f"- {r['q']}: all Kenya {float(r['rain_all']):.1f}%, farming regions {float(r['rain_farm']):.1f}%"
               for r in rows
