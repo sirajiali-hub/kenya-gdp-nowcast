@@ -1,0 +1,10 @@
+pandas>=2.2
+numpy
+scikit-learn
+openpyxl
+pymupdf
+matplotlib
+jupyter
+nbconvert
+nbclient
+ipykernel

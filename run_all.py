@@ -38,6 +38,7 @@ for nb in NOTEBOOKS:
             sys.executable, "-m", "jupyter", "nbconvert",
             "--to", "notebook", "--execute", "--inplace",
             "--ExecutePreprocessor.timeout=900",
+            "--ExecutePreprocessor.kernel_name=python3",
             str(path),
         ],
         cwd=here,

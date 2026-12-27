@@ -1,0 +1,34 @@
+name: Rebuild nowcast
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "*.ipynb"
+      - "run_all.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the Docker box
+        run: docker build -t gdp-nowcast .
+
+      - name: Run every notebook inside it
+        run: docker run --rm -v "${{ github.workspace }}:/app" gdp-nowcast
+
+      - name: Save the updated results
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          sudo chown -R "$(id -u):$(id -g)" .
+          git add -A data *.ipynb
+          git diff --cached --quiet || git commit -m "Automatic rebuild"
+          git push
