@@ -68,7 +68,9 @@ Each notebook has four parts: the economic questions, the method, results and in
 
 Training only on the last 5 or 8 years did slightly better (0.557 and 0.550), but the Diebold Mariano test says that gain could easily be luck, so I kept all years.
 
-**Things that did not help:** cement, world oil prices, rainfall numbers, heat, El Niño, the lending rate, the current account, remittances, exports and imports, government domestic debt, banks' lending to government, and averaging my model with the sector split (0.571 against 0.574, below my rule).
+**Things that did not help:** cement, world oil prices, rainfall numbers, heat, El Niño, vegetation (NDVI), tea production (came closest, but worse on 2025 to 2026), tax revenue, total revenue, government spending, inflation, diesel prices, the T bill rate, real private credit at the GDP level, the lending rate, the current account, remittances, exports and imports, government domestic debt, banks' lending to government, base effects (growth four quarters back), mobile money (it tracks M-Pesa spreading and payment habits more than spending), and averaging my model with the sector split (0.571 against 0.574, below my rule).
+
+**How good can it get.** KNBS's first estimates differ from today's figures by 0.26 points on average across 14 quarters from 2021 to 2026 (0.18 since 2023). No nowcast can be judged more finely than that, so my 0.574 still has room to improve. KNBS's first estimates also tend to be too high: 11 of the 14 were later revised down. My biggest misses are mostly too low, often when agriculture bounces back after a drought (2018 and 2023).
 
 **What the sector split shows**
 
